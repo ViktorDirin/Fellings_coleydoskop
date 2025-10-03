@@ -1,0 +1,393 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #000000;
+    color: white;
+    touch-action: none; /* Prevent default touch behaviors */
+}
+
+/* Main app container */
+.app-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    /* Enable touch events */
+    touch-action: manipulation;
+    /* Better mobile support */
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Background circle animations */
+@keyframes backgroundCircleExpand {
+    0% {
+        transform: scale(0) translate(-50%, -50%);
+        opacity: 0.8;
+        border-width: 30px;
+        box-shadow:
+            0 0 40px rgba(255, 100, 0, 0.6),
+            0 0 80px rgba(255, 150, 0, 0.4),
+            0 0 120px rgba(255, 200, 0, 0.2);
+    }
+    50% {
+        opacity: 0.5;
+        border-width: 25px;
+        box-shadow:
+            0 0 35px rgba(255, 100, 0, 0.4),
+            0 0 70px rgba(255, 150, 0, 0.3),
+            0 0 105px rgba(255, 200, 0, 0.15);
+    }
+    100% {
+        transform: scale(8) translate(-50%, -50%);
+        opacity: 0;
+        border-width: 10px;
+        box-shadow:
+            0 0 15px rgba(255, 100, 0, 0.1),
+            0 0 30px rgba(255, 150, 0, 0.05),
+            0 0 45px rgba(255, 200, 0, 0.02);
+    }
+}
+
+@keyframes backgroundCircleExpand2 {
+    0% {
+        transform: scale(0) translate(-50%, -50%);
+        opacity: 0.8;
+        border-width: 30px;
+        box-shadow:
+            0 0 40px rgba(0, 150, 255, 0.6),
+            0 0 80px rgba(0, 200, 255, 0.4),
+            0 0 120px rgba(100, 255, 255, 0.2);
+    }
+    50% {
+        opacity: 0.5;
+        border-width: 25px;
+        box-shadow:
+            0 0 35px rgba(0, 150, 255, 0.4),
+            0 0 70px rgba(0, 200, 255, 0.3),
+            0 0 105px rgba(100, 255, 255, 0.15);
+    }
+    100% {
+        transform: scale(8) translate(-50%, -50%);
+        opacity: 0;
+        border-width: 10px;
+        box-shadow:
+            0 0 15px rgba(0, 150, 255, 0.1),
+            0 0 30px rgba(0, 200, 255, 0.05),
+            0 0 45px rgba(100, 255, 255, 0.02);
+    }
+}
+
+@keyframes backgroundCircleExpand3 {
+    0% {
+        transform: scale(0) translate(-50%, -50%);
+        opacity: 0.8;
+        border-width: 30px;
+        box-shadow:
+            0 0 40px rgba(150, 0, 255, 0.6),
+            0 0 80px rgba(200, 100, 255, 0.4),
+            0 0 120px rgba(255, 150, 255, 0.2);
+    }
+    50% {
+        opacity: 0.5;
+        border-width: 25px;
+        box-shadow:
+            0 0 35px rgba(150, 0, 255, 0.4),
+            0 0 70px rgba(200, 100, 255, 0.3),
+            0 0 105px rgba(255, 150, 255, 0.15);
+    }
+    100% {
+        transform: scale(8) translate(-50%, -50%);
+        opacity: 0;
+        border-width: 10px;
+        box-shadow:
+            0 0 15px rgba(150, 0, 255, 0.1),
+            0 0 30px rgba(200, 100, 255, 0.05),
+            0 0 45px rgba(255, 150, 255, 0.02);
+    }
+}
+
+.background-circle {
+    position: fixed !important;
+    left: 50vw !important;
+    top: 50vh !important;
+    width: 100px !important;
+    height: 100px !important;
+    border-radius: 50% !important;
+    border: 5px solid red !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+    transform-origin: center center !important;
+    transform: translate(-50%, -50%) !important;
+    box-shadow: 0 0 20px red !important;
+}
+
+.background-circle:nth-child(3n+1) {
+    border-color: rgb(255, 100, 0);
+    animation: backgroundCircleExpand 5s ease-out infinite;
+}
+
+.background-circle:nth-child(3n+2) {
+    border-color: rgb(0, 150, 255);
+    animation: backgroundCircleExpand2 5s ease-out infinite;
+}
+
+.background-circle:nth-child(3n+3) {
+    border-color: rgb(150, 0, 255);
+    animation: backgroundCircleExpand3 5s ease-out infinite;
+}
+
+/* Images container - overlapping layers */
+.images-container {
+    position: relative;
+    width: min(80vw, 80vh);
+    height: min(80vw, 80vh);
+    max-width: 600px;
+    max-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+.rotating-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+
+/* Waves container */
+.waves-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.waves-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Individual wave animations */
+@keyframes waveExpand {
+    0% {
+        transform: scale(0) translate(-50%, -50%);
+        opacity: 0.6;
+        border-width: 30px;
+        box-shadow:
+            0 0 40px rgba(currentColor, 0.4),
+            0 0 80px rgba(currentColor, 0.3),
+            0 0 120px rgba(currentColor, 0.2),
+            inset 0 0 40px rgba(currentColor, 0.4);
+    }
+    50% {
+        opacity: 0.4;
+        border-width: 25px;
+        box-shadow:
+            0 0 35px rgba(currentColor, 0.3),
+            0 0 70px rgba(currentColor, 0.25),
+            0 0 105px rgba(currentColor, 0.15),
+            inset 0 0 35px rgba(currentColor, 0.3);
+    }
+    100% {
+        transform: scale(8) translate(-50%, -50%);
+        opacity: 0;
+        border-width: 10px;
+        box-shadow:
+            0 0 15px rgba(currentColor, 0.1),
+            0 0 30px rgba(currentColor, 0.05),
+            0 0 45px rgba(currentColor, 0.02),
+            inset 0 0 15px rgba(currentColor, 0.1);
+    }
+}
+
+.wave-circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    border-style: solid;
+    pointer-events: none;
+    animation: waveExpand 4s ease-out infinite;
+    z-index: 1;
+    filter: none;
+}
+
+/* Rainbow colors for waves */
+.wave-1 { border-color: rgb(255, 0, 0); }     /* Red - самый внешний */
+.wave-2 { border-color: rgb(0, 0, 255); }     /* Blue */
+.wave-3 { border-color: rgb(0, 255, 0); }     /* Green */
+.wave-4 { border-color: rgb(255, 255, 0); }   /* Yellow */
+.wave-5 { border-color: rgb(255, 0, 255); }   /* Magenta */
+.wave-6 { border-color: rgb(0, 255, 255); }   /* Cyan - самый внутренний */
+.wave-7 { border-color: rgb(255, 128, 0); }   /* Orange */
+
+/* Touch indicator */
+.touch-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 1;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+.touch-text {
+    margin-bottom: 10px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* Responsive design for different screen sizes */
+@media (max-width: 768px) {
+    .images-container {
+        width: 90vw;
+        height: 90vw;
+        max-width: none;
+        max-height: none;
+    }
+
+    .touch-indicator {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .images-container {
+        width: 600px;
+        height: 600px;
+    }
+}
+
+/* Desktop hover effects */
+@media (hover: hover) and (pointer: fine) {
+    .app-container:hover {
+        cursor: pointer;
+    }
+
+    .touch-indicator {
+        opacity: 0.7;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .rotating-image {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .rotating-image {
+        transition: none;
+    }
+
+    .wave-circle {
+        animation: none;
+    }
+
+    .touch-indicator {
+        animation: none;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+.app-container:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: -2px;
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.loading .rotating-image {
+    filter: blur(1px);
+}
+
+/* Hide scrollbar on mobile */
+::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Background color animation */
+@keyframes backgroundColorFlow {
+    0% { background-color: #ff0000; }
+    7.14% { background-color: #ff8800; }
+    14.28% { background-color: #ffff00; }
+    21.42% { background-color: #88ff00; }
+    28.56% { background-color: #00ff00; }
+    35.7% { background-color: #00ff88; }
+    42.84% { background-color: #00ffff; }
+    50% { background-color: #0088ff; }
+    57.14% { background-color: #0000ff; }
+    64.28% { background-color: #8800ff; }
+    71.42% { background-color: #ff00ff; }
+    78.56% { background-color: #ff0088; }
+    85.7% { background-color: #ff0000; }
+    92.84% { background-color: #ff4400; }
+    100% { background-color: #ff0000; }
+}
+
+/* Background animation class */
+.background-animated {
+    animation: backgroundColorFlow 12s linear infinite;
+}

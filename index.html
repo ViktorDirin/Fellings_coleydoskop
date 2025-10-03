@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интерактивное мобильное веб-приложение с визуальными эффектами">
+    <meta name="theme-color" content="#000000">
+
+    <!-- PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Interactive App">
+
+    <title>Интерактивное приложение</title>
+
+    <!-- App icon -->
+    <link rel="icon" type="image/png" href="img/FC-x-1.png">
+
+    <!-- Preload images for better performance -->
+    <link rel="preload" href="img/FC-x-1.png" as="image">
+    <link rel="preload" href="img/FC-x-2.png" as="image">
+    <link rel="preload" href="img/FC-o-1.png" as="image">
+    <link rel="preload" href="img/FC-o-2.png" as="image">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main images container -->
+        <div class="images-container" id="imagesContainer">
+            <div class="image-wrapper" data-image="fc-x-1">
+                <img src="img/FC-x-1.png" alt="FC-x-1" class="rotating-image" id="img1">
+            </div>
+            <div class="image-wrapper" data-image="fc-x-2">
+                <img src="img/FC-x-2.png" alt="FC-x-2" class="rotating-image" id="img2">
+            </div>
+            <div class="image-wrapper" data-image="fc-o-1">
+                <img src="img/FC-o-1.png" alt="FC-o-1" class="rotating-image" id="img3">
+            </div>
+            <div class="image-wrapper" data-image="fc-o-2">
+                <img src="img/FC-o-2.png" alt="FC-o-2" class="rotating-image" id="img4">
+            </div>
+        </div>
+
+        <!-- Waves container for each image -->
+        <div class="waves-container">
+            <div class="waves-wrapper" id="waves1"></div>
+            <div class="waves-wrapper" id="waves2"></div>
+            <div class="waves-wrapper" id="waves3"></div>
+            <div class="waves-wrapper" id="waves4"></div>
+        </div>
+
+        <!-- Touch indicator for first time users -->
+        <div class="touch-indicator" id="touchIndicator">
+            <div class="touch-text">Нажмите для начала</div>
+        </div>
+    </div>
+
+    <!-- Audio element for background music -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="audio/music.mp3" type="audio/mpeg">
+        <source src="audio/music.ogg" type="audio/ogg">
+        Ваш браузер не поддерживает аудио элемент.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
